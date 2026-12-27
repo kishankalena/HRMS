@@ -1,0 +1,76 @@
+﻿@inject IHttpContextAccessor httpContextAccessor
+
+@{
+    bool isFront = ViewData["isFront"] is bool frontValue && frontValue;
+
+    string main = isFront ? "front-" : "";
+    string frontVar = isFront ? "Front" : "";
+
+    string container = ViewData["container"] as string ?? "";
+
+    string contentType = container == "container-xxl"
+        ? "layout-compact"
+        : "layout-wide";
+
+    string navbarType = ViewData["navbarType"] as string ?? "";
+    string menuFixed = ViewData["menuFixed"] as string ?? "";
+    string menuCollapsed = ViewData["menuCollapsed"] as string ?? "";
+    string footerFixed = ViewData["footerFixed"] as string ?? "";
+    string customizerHidden = ViewData["customizerHidden"] as string ?? "";
+
+    bool menuHorizontal =
+        bool.TryParse(TempData.Peek("menuHorizontal")?.ToString(), out bool horizontal)
+        && horizontal;
+
+    string title = ViewData["Title"] as string ?? "Home";
+    string appName = TempData.Peek("appName")?.ToString() ?? "HRMS_AI";
+    string productPage = TempData.Peek("productPage")?.ToString() ?? "";
+
+    string assetsPath =
+        (httpContextAccessor.HttpContext?.Request.PathBase ?? "") + "/";
+}
+
+<!DOCTYPE html>
+<html lang="en"
+      class="light-style @navbarType @menuFixed @menuCollapsed @contentType @footerFixed @customizerHidden"
+      dir="ltr"
+      data-theme="theme-default"
+      data-assets-path="@assetsPath"
+      data-template="@(isFront ? "front-page" : (menuHorizontal ? "horizontal-menu-template" : "vertical-menu-template"))">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@title | @appName</title>
+
+    <meta name="description" content="" />
+
+    <link rel="canonical" href="@productPage" />
+
+    <link rel="icon" type="image/x-icon"
+          href="@Url.Content("~/img/favicon/favicon.ico")" />
+
+    @await Html.PartialAsync("../Layouts/Sections/_Styles" + frontVar)
+
+    @RenderSection("VendorStyles", required: false)
+
+    @RenderSection("PageStyles", required: false)
+
+    @await Html.PartialAsync("../Layouts/Sections/_ScriptsIncludes" + frontVar)
+</head>
+
+<body>
+
+    @RenderBody()
+
+    @await Html.PartialAsync("../Layouts/Sections/_Scripts" + frontVar)
+
+    @RenderSection("VendorScripts", required: false)
+
+    <script src="@Url.Content("~/js/" + main + "main.dist.js")"></script>
+
+    @RenderSection("PageScripts", required: false)
+
+</body>
+</html>

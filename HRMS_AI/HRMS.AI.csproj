@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>49f0617a-d3fe-442d-a3df-fd733ef0da36</UserSecretsId>
+    <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
+    <DockerfileContext>.</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HRMS.Business\HRMS.Business.csproj" />
+    <ProjectReference Include="..\HRMS.Common\HRMS.Common.csproj" />
+    <ProjectReference Include="..\HRMS.Data\HRMS.Data.csproj" />
+    <ProjectReference Include="..\HRMS.Entities\HRMS.Entities.csproj" />
+  </ItemGroup>
+
+</Project>

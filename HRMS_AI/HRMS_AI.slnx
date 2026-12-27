@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../HRMS.Business/HRMS.Business.csproj" />
+  <Project Path="../HRMS.Common/HRMS.Common.csproj" />
+  <Project Path="../HRMS.Data/HRMS.Data.csproj" />
+  <Project Path="../HRMS.Entities/HRMS.Entities.csproj" />
+  <Project Path="../HRMS_API/HRMS.API.csproj" />
+  <Project Path="HRMS.AI.csproj" />
+</Solution>

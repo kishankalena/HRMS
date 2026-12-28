@@ -29,7 +29,6 @@
   <link rel="canonical" href='@productPage'>
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="~/img/favicon/favicon.ico" />
-
   <!-- Core Styles -->
   @await Html.PartialAsync("~/Views/Layouts/Sections/_Styles" + ViewData["frontVar"] + ".cshtml")
 
@@ -43,22 +42,24 @@
   <!-- Include Scripts for customizer, helper, analytics, config -->
   @await Html.PartialAsync("~/Views/Layouts/Sections/_ScriptsIncludes" + ViewData["frontVar"] + ".cshtml")
 </head>
-
 <body>
-  <!-- Layout Content -->
-  @RenderBody()
-  <!--/ Layout Content -->
 
-  <!-- Core Scripts -->
-  @await Html.PartialAsync("~/Views/Layouts/Sections/_Scripts" + ViewData["frontVar"] + ".cshtml")
+    <!-- Layout Content -->
+    @RenderBody()
 
-  <!-- Vendor Scripts -->
-  @RenderSection("VendorScripts", required: false)
+    <!-- Core Scripts -->
+    @await Html.PartialAsync(
+        "~/Views/Layouts/Sections/_Scripts" + ViewData["frontVar"] + ".cshtml"
+    )
 
-  <script src='~/js/@ViewData["main"]main.dist.js'></script>
+    <!-- Vendor Scripts -->
+    @RenderSection("VendorScripts", required: false)
 
-  <!-- Page Scripts-->
-  @RenderSection("PageScripts", required: false)
+    <!-- Main JS -->
+    <script src="~/js/@ViewData["main"]main.dist.js"></script>
+
+    <!-- Page Scripts -->
+    @RenderSection("PageScripts", required: false)
 
 
 </body>

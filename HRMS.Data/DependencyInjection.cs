@@ -15,6 +15,7 @@ namespace HRMS.Data
             services.AddSingleton<IDbConnectionFactory>(new SqlConnectionFactory(cs));
             services.AddScoped<IUnitOfWork, UnitOfWork.UnitOfWork>();
             services.AddScoped<ITenantRepository, TenantRepository>();
+            services.AddScoped<IStateRepository, StateRepository>();
             return services;
         }
     }

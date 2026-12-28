@@ -1,4 +1,6 @@
-﻿namespace HRMS.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace HRMS.Entities
 {
     public class Tenant
     {
@@ -6,21 +8,22 @@
 
         // Company Information
         public string TenantCode { get; set; } = string.Empty;
+        [Required(ErrorMessage = "The Company Name field is required.")]
         public string CompanyName { get; set; } = string.Empty;
         public string? CompanyShortName { get; set; }
-
-        // Contact Information
-        public string? ContactPerson { get; set; }
+        
+        [Required(ErrorMessage = "The Contact Person field is required.")]
+        public string ContactPerson { get; set; }
         public string Email { get; set; } = string.Empty;
         public string? PhoneNumber { get; set; }
         public string? Website { get; set; }
 
         // Address Information
-        public string? Address { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Country { get; set; }
-        public string? Pincode { get; set; }
+        public string Address { get; set; }
+        public string City { get; set; }
+        public string State { get; set; }
+        public string Country { get; set; }
+        public string Pincode { get; set; }
 
         // Business Information
         public string? GSTNumber { get; set; }

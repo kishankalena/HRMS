@@ -49,6 +49,7 @@
     <link rel="canonical" href="@productPage" />
 
     <link rel="icon" type="image/x-icon"
+
           href="@Url.Content("~/img/favicon/favicon.ico")" />
 
     @await Html.PartialAsync("../Layouts/Sections/_Styles" + frontVar)
@@ -71,6 +72,9 @@
     <script src="@Url.Content("~/js/" + main + "main.dist.js")"></script>
 
     @RenderSection("PageScripts", required: false)
+
+    @await RenderSectionAsync("Scripts", required: false)
+
 
 </body>
 </html>

@@ -1,6 +1,7 @@
 ﻿using HRMS.Business.DTOs;
 using HRMS.Business.Interfaces;
 using HRMS.Common.Enums;
+using HRMS.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HRMS.API.Controllers
@@ -19,14 +20,12 @@ namespace HRMS.API.Controllers
         public async Task<IActionResult> CreateTenant([FromBody] CreateTenantDto tenantDto)
         {
             var result = await _tenantService.CreateTenantAsync(tenantDto);
-            if (result.Status == (int)ReturnStatus.Success)
+            return result != null ? Ok(result) : BadRequest(new ReturnResponse
             {
-                return Ok(result);
-            }
-            else
-            {
-                return BadRequest(result);
-            }
+                Status = (int)ReturnStatus.Failure,
+                Message = "Failed to retrieve states",
+                Data = null
+            });
         }
     }
 }

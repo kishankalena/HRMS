@@ -1,0 +1,1194 @@
+﻿@model HRMS.Entities.Tenant
+@{
+  ViewData["Title"] = "Horizontal Form - Form Layouts";
+  ViewData["isNavbar"] = false;
+  ViewData["isMenu"] = false;
+  Layout = "../Layouts/_HorizontalLayout";
+}
+@section VendorStyles{
+    <link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css" />
+}
+@section VendorScripts {
+    <script src="~/vendor/libs/cleavejs/cleave.dist.js"></script>
+    <script src="~/vendor/libs/cleavejs/cleave-phone.dist.js"></script>
+    <script src="~/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/vendor/libs/flatpickr/flatpickr.dist.js"></script>
+    <script src="~/vendor/libs/select2/select2.dist.js"></script>
+}
+@section PageScripts {
+    <script src="~/js/form-layouts.dist.js"></script>
+}
+
+<style>
+   html,
+body {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+.layout-wrapper,
+.layout-container,
+.layout-page,
+.content-wrapper {
+    height: 100%;
+    overflow: hidden !important;
+}
+
+/* Increase card content height */
+.tenant-scroll-content {
+    height: calc(100vh - 130px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 25px !important;
+}
+
+/* Page title */
+.create-company-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Consistent tab height */
+.tab-pane.active.show {
+    display: flex;
+    flex-direction: column;
+    min-height: 480px;
+}
+
+/* Navigation buttons */
+.tab-navigation {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.tab-navigation .btn {
+    min-width: 125px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+    </style>
+
+<div class="d-flex w-100 min-vh-100">
+    <div class="p-4 w-100">
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-6">
+                    <div class="card-body tenant-scroll-content">
+
+                        <form asp-action="Create"
+                              asp-controller="Tenant"
+                              method="post"
+                              enctype="multipart/form-data"
+                              id="tenantForm">
+
+                            @Html.AntiForgeryToken()
+
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3"></div>
+
+                            <!-- TAB HEADERS -->
+                            <div class="nav-align-top">
+
+                                <ul class="nav nav-tabs" role="tablist">
+
+                                    <li class="nav-item">
+                                        <button class="nav-link active"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#company-info"
+                                                type="button">
+                                            <i class="ti ti-building me-1"></i>
+                                            <span class="d-none d-sm-inline">Company Info</span>
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#contact-info"
+                                                type="button">
+                                            <i class="ti ti-users me-1"></i>
+                                            <span class="d-none d-sm-inline">Contact</span>
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#address-info"
+                                                type="button">
+                                            <i class="ti ti-map-pin me-1"></i>
+                                            <span class="d-none d-sm-inline">Address</span>
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#business-info"
+                                                type="button">
+                                            <i class="ti ti-file-text me-1"></i>
+                                            <span class="d-none d-sm-inline">Business</span>
+                                        </button>
+                                    </li>
+
+                                    <li class="nav-item">
+                                        <button class="nav-link"
+                                                data-bs-toggle="tab"
+                                                data-bs-target="#settings-info"
+                                                type="button">
+                                            <i class="ti ti-settings me-1"></i>
+                                            <span class="d-none d-sm-inline">Settings & Subscription</span>
+                                        </button>
+                                    </li>
+
+                                </ul>
+
+                                <!-- TAB CONTENT -->
+                                <div class="tab-content p-4">
+
+                                    <!-- 1. COMPANY INFORMATION -->
+                                    <div class="tab-pane fade show active" id="company-info">
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label asp-for="CompanyName" class="form-label">
+                                                    Company Name
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-building"></i>
+                                                    </span>
+                                                    <input asp-for="CompanyName"
+                                                           class="form-control"
+                                                           placeholder="Enter company name" />
+                                                </div>
+
+                                                <span asp-validation-for="CompanyName" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="CompanyShortName" class="form-label">
+                                                    Trade Name
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-building-store"></i>
+                                                    </span>
+                                                    <input asp-for="CompanyShortName"
+                                                           class="form-control"
+                                                           placeholder="Enter trade name" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="tab-navigation justify-content-end">
+                                            <button type="button"
+                                                    class="btn btn-primary next-tab"
+                                                    data-next="#contact-info">
+                                                Next
+                                                <i class="ti ti-arrow-right ms-1"></i>
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- 2. CONTACT INFORMATION -->
+                                    <div class="tab-pane fade" id="contact-info">
+
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label asp-for="ContactPerson" class="form-label">
+                                                    Contact Person
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-user"></i>
+                                                    </span>
+                                                    <input asp-for="ContactPerson"
+                                                           class="form-control"
+                                                           placeholder="Enter contact person" />
+                                                </div>
+
+                                                <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="Email" class="form-label">
+                                                    Email
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-mail"></i>
+                                                    </span>
+                                                    <input asp-for="Email"
+                                                           type="email"
+                                                           class="form-control"
+                                                           placeholder="company@example.com" />
+                                                </div>
+
+                                                <span asp-validation-for="Email" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="PhoneNumber" class="form-label">
+                                                    Phone Number
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-phone"></i>
+                                                    </span>
+                                                    <input asp-for="PhoneNumber"
+                                                           class="form-control"
+                                                           placeholder="Enter phone number" />
+                                                </div>
+
+                                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="Website" class="form-label">
+                                                    Website
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-world"></i>
+                                                    </span>
+                                                    <input asp-for="Website"
+                                                           class="form-control"
+                                                           placeholder="https://example.com" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="tab-navigation justify-content-between">
+
+                                            <button type="button"
+                                                    class="btn btn-label-secondary prev-tab"
+                                                    data-prev="#company-info">
+                                                <i class="ti ti-arrow-left me-1"></i>
+                                                Previous
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-primary next-tab"
+                                                    data-next="#address-info">
+                                                Next
+                                                <i class="ti ti-arrow-right ms-1"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- 3. ADDRESS INFORMATION -->
+                                    <div class="tab-pane fade" id="address-info">
+                                        <div class="row g-4">
+
+                                            <div class="col-md-12">
+                                                <label asp-for="Address" class="form-label">
+                                                    Address
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-map-pin"></i>
+                                                    </span>
+                                                    <textarea asp-for="Address"
+                                                              class="form-control"
+                                                              rows="3"
+                                                              placeholder="Enter complete address"></textarea>
+                                                </div>
+
+                                                <span asp-validation-for="Address" class="text-danger"></span>
+                                            </div>
+
+                                            
+                                            <div class="col-md-6">
+                                                <label asp-for="Country" class="form-label">
+                                                    Country
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-world"></i>
+                                                    </span>
+
+                                                    <select asp-for="Country" class="form-select">
+                                                        <option value="">Select Country</option>
+                                                        <option value="India" selected>India</option>
+                                                        <option value="USA">United States</option>
+                                                        <option value="UK">United Kingdom</option>
+                                                        <option value="Germany">Germany</option>
+                                                    </select>
+                                                </div>
+
+                                                <span asp-validation-for="Country" class="text-danger"></span>
+                                            </div>
+
+                                            
+                                            <div class="col-md-6">
+                                                <label asp-for="State" class="form-label">
+                                                    State
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-map"></i>
+                                                    </span>
+                                                    <input asp-for="State"
+                                                           class="form-control"
+                                                           placeholder="Enter state" />
+                                                </div>
+
+                                                <span asp-validation-for="State" class="text-danger"></span>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="City" class="form-label">
+                                                    City
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-building-community"></i>
+                                                    </span>
+                                                    <input asp-for="City"
+                                                           class="form-control"
+                                                           placeholder="Enter city" />
+                                                </div>
+
+                                                <span asp-validation-for="City" class="text-danger"></span>
+                                            </div>
+
+
+
+                                            <div class="col-md-6">
+                                                <label asp-for="Pincode" class="form-label">
+                                                    Pincode
+                                                    <span class="text-danger">*</span>
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-mailbox"></i>
+                                                    </span>
+                                                    <input asp-for="Pincode"
+                                                           class="form-control"
+                                                           placeholder="Enter pincode" />
+                                                </div>
+
+                                                <span asp-validation-for="Pincode" class="text-danger"></span>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="tab-navigation justify-content-between">
+
+                                            <button type="button"
+                                                    class="btn btn-label-secondary prev-tab"
+                                                    data-prev="#company-info">
+                                                <i class="ti ti-arrow-left me-1"></i>
+                                                Previous
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-primary next-tab"
+                                                    data-next="#address-info">
+                                                Next
+                                                <i class="ti ti-arrow-right ms-1"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- 4. BUSINESS INFORMATION -->
+                                    <div class="tab-pane fade" id="business-info">
+
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label asp-for="GSTNumber" class="form-label">
+                                                    GST Number
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-file-certificate"></i>
+                                                    </span>
+                                                    <input asp-for="GSTNumber"
+                                                           class="form-control text-uppercase"
+                                                           placeholder="Enter GST number" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="PANNumber" class="form-label">
+                                                    PAN Number
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-id"></i>
+                                                    </span>
+                                                    <input asp-for="PANNumber"
+                                                           class="form-control text-uppercase"
+                                                           placeholder="Enter PAN number" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="CINNumber" class="form-label">
+                                                    CIN Number
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-file-text"></i>
+                                                    </span>
+                                                    <input asp-for="CINNumber"
+                                                           class="form-control text-uppercase"
+                                                           placeholder="Enter CIN number" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="tab-navigation justify-content-between">
+
+                                            <button type="button"
+                                                    class="btn btn-label-secondary prev-tab"
+                                                    data-prev="#company-info">
+                                                <i class="ti ti-arrow-left me-1"></i>
+                                                Previous
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-primary next-tab"
+                                                    data-next="#address-info">
+                                                Next
+                                                <i class="ti ti-arrow-right ms-1"></i>
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- 5. SETTINGS AND SUBSCRIPTION -->
+                                    <div class="tab-pane fade" id="settings-info">
+
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label class="form-label">
+                                                    Company Logo
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-photo"></i>
+                                                    </span>
+                                                    <input type="file"
+                                                           name="LogoFile"
+                                                           id="LogoFile"
+                                                           class="form-control"
+                                                           accept="image/*" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="CurrencyCode" class="form-label">
+                                                    Currency Code
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-currency-rupee"></i>
+                                                    </span>
+
+                                                    <select asp-for="CurrencyCode" class="form-select">
+                                                        <option value="">Select Currency</option>
+                                                        <option value="INR" selected>INR - Indian Rupee</option>
+                                                        <option value="USD">USD - US Dollar</option>
+                                                        <option value="EUR">EUR - Euro</option>
+                                                        <option value="GBP">GBP - British Pound</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <hr class="my-5" />
+
+                                        <h6 class="mb-4">Subscription Information</h6>
+
+                                        <div class="row g-4">
+
+                                            <div class="col-md-6">
+                                                <label asp-for="SubscriptionPlanId" class="form-label">
+                                                    Subscription Plan
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-package"></i>
+                                                    </span>
+
+                                                    <select asp-for="SubscriptionPlanId"
+                                                            id="SubscriptionPlanId"
+                                                            class="form-select">
+                                                        <option value="12">Yearly (12 Months)</option>
+                                                        <option value="6">Half Yearly (6 Months)</option>
+                                                        <option value="3">Quarterly (3 Months)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        <div class="row g-4 mt-2">
+
+                                            <div class="col-md-6">
+                                                <label asp-for="SubscriptionStartDate" class="form-label">
+                                                    Subscription Start Date
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-calendar"></i>
+                                                    </span>
+
+                                                    <input asp-for="SubscriptionStartDate"
+                                                           type="text"
+                                                           id="SubscriptionStartDate"
+                                                           class="form-control"
+                                                           placeholder="YYYY-MM-DD"
+                                                           readonly />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label asp-for="SubscriptionEndDate" class="form-label">
+                                                    Subscription End Date
+                                                </label>
+
+                                                <div class="input-group input-group-merge">
+                                                    <span class="input-group-text">
+                                                        <i class="ti ti-calendar-check"></i>
+                                                    </span>
+
+                                                    <input asp-for="SubscriptionEndDate"
+                                                           type="text"
+                                                           id="SubscriptionEndDate"
+                                                           class="form-control"
+                                                           placeholder="YYYY-MM-DD"
+                                                           readonly />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="d-flex justify-content-between mt-5">
+
+                                            <button type="button"
+                                                    class="btn btn-label-secondary prev-tab"
+                                                    data-prev="#business-info">
+                                                <i class="ti ti-arrow-left me-1"></i>
+                                                Previous
+                                            </button>
+
+                                            <div class="d-flex gap-2">
+
+                                                <button type="button"
+                                                        class="btn btn-outline-primary"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#reviewModal"
+                                                        onclick="loadApplicationReview()">
+                                                    <i class="ti ti-eye me-1"></i>
+                                                    Review
+                                                </button>
+
+                                                <button type="submit" class="btn btn-primary" id="submitTenantBtn">
+                                                    <i class="ti ti-device-floppy me-1"></i>
+                                                    Submit
+                                                </button>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="validationErrorModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-label-danger justify-content-center position-relative">
+                <h5 class="modal-title text-danger text-center">
+                    <i class="ti ti-alert-circle me-2"></i>
+                    Required Information Pending
+                </h5>
+
+                <button type="button"
+                        class="btn-close position-absolute end-0 me-3"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p class="mb-3">
+                    Please correct the following fields before submitting
+                    your application.
+                </p>
+
+                <div id="validationErrorList"></div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal"
+                        id="fixErrorsBtn">
+                    <i class="ti ti-edit me-1"></i>
+                    Fix Errors
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmSubmitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Confirm Company Submission
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                All required information is valid.
+
+                <p class="mb-0 mt-2">
+                    Are you sure you want to submit this company application?
+                </p>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-label-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="button"
+                        class="btn btn-success"
+                        id="confirmTenantSubmit">
+                    <i class="ti ti-check me-1"></i>
+                    Confirm & Submit
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- APPLICATION REVIEW MODAL -->
+<div class="modal fade" id="reviewModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="ti ti-file-check me-2"></i>
+                    Application Review
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div id="applicationReview"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary" data-bs-dismiss="modal">
+                    <i class="ti ti-x me-1"></i>
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+
+            const tenantForm = document.getElementById("tenantForm");
+
+            const planDropdown = document.getElementById("SubscriptionPlanId");
+            const startDateInput = document.getElementById("SubscriptionStartDate");
+            const endDateInput = document.getElementById("SubscriptionEndDate");
+
+            const submitButton = document.getElementById("submitTenantBtn");
+            const confirmButton = document.getElementById("confirmTenantSubmit");
+
+            const errorModalElement = document.getElementById("validationErrorModal");
+            const confirmModalElement = document.getElementById("confirmSubmitModal");
+
+            if (!tenantForm) {
+                console.error("Tenant form not found.");
+                return;
+            }
+
+            // Check jQuery validation libraries
+            if (!window.jQuery ||
+                !$.validator ||
+                !$.validator.unobtrusive) {
+
+                console.error("jQuery Validation libraries are not loaded.");
+                return;
+            }
+
+            const errorModal = bootstrap.Modal.getOrCreateInstance(
+                errorModalElement
+            );
+
+            const confirmModal = bootstrap.Modal.getOrCreateInstance(
+                confirmModalElement
+            );
+
+            let allowSubmit = false;
+
+            // Initialize ASP.NET Core unobtrusive validation
+            $.validator.unobtrusive.parse(tenantForm);
+
+            const validator = $(tenantForm).data("validator");
+
+            if (!validator) {
+                console.error("Form validator initialization failed.");
+                return;
+            }
+
+            // IMPORTANT: Validate hidden tab fields also
+            validator.settings.ignore = [];
+
+            // NEXT TAB
+            document.querySelectorAll(".next-tab").forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    const nextTab = this.getAttribute("data-next");
+
+                    const tabButton = document.querySelector(
+                        `[data-bs-target="${nextTab}"]`
+                    );
+
+                    if (tabButton) {
+                        bootstrap.Tab.getOrCreateInstance(tabButton).show();
+                    }
+                });
+            });
+
+            // PREVIOUS TAB
+            document.querySelectorAll(".prev-tab").forEach(button => {
+
+                button.addEventListener("click", function() {
+
+                    const previousTab = this.getAttribute("data-prev");
+
+                    const tabButton = document.querySelector(
+                        `[data-bs-target="${previousTab}"]`
+                    );
+
+                    if (tabButton) {
+                        bootstrap.Tab.getOrCreateInstance(tabButton).show();
+                    }
+                });
+            });
+
+            // GET FIELD SECTION NAME
+            function getFieldSection(field) {
+
+                const pane = field.closest(".tab-pane");
+
+                if (!pane) return "General";
+
+                const tabButton = document.querySelector(
+                    `[data-bs-target="#${pane.id}"]`
+                );
+
+                return tabButton
+                    ? tabButton.innerText.trim()
+                    : "General";
+            }
+
+            // SHOW VALIDATION ERRORS
+            function showValidationErrors(errorList) {
+
+                const container = document.getElementById(
+                    "validationErrorList"
+                );
+
+                container.innerHTML = "";
+
+                const list = document.createElement("div");
+                list.className = "list-group";
+
+                errorList.forEach((error, index) => {
+
+                    const field = error.element;
+
+                    const item = document.createElement("button");
+
+                    item.type = "button";
+
+                    item.className =
+                        "list-group-item list-group-item-action";
+
+                    const title = document.createElement("strong");
+
+                    title.className = "text-danger";
+
+                    title.textContent =
+                        `${index + 1}. ${getFieldLabel(field)}`;
+
+                    const section = document.createElement("small");
+
+                    section.className =
+                        "d-block text-muted mt-1";
+
+                    section.textContent =
+                        "Section: " + getFieldSection(field);
+
+                    const message = document.createElement("small");
+
+                    message.className =
+                        "d-block text-danger mt-1";
+
+                    message.textContent = error.message;
+
+                    item.append(title, section, message);
+
+                    item.addEventListener("click", function() {
+
+                        errorModal.hide();
+
+                        const pane = field.closest(".tab-pane");
+
+                        if (pane) {
+
+                            const tabButton = document.querySelector(
+                                `[data-bs-target="#${pane.id}"]`
+                            );
+
+                            if (tabButton) {
+                                bootstrap.Tab.getOrCreateInstance(
+                                    tabButton
+                                ).show();
+                            }
+                        }
+
+                        setTimeout(() => {
+
+                            field.focus();
+
+                            $(field).valid();
+
+                        }, 350);
+                    });
+
+                    list.appendChild(item);
+                });
+
+                container.appendChild(list);
+
+                errorModal.show();
+            }
+
+            // GET FIELD LABEL
+            function getFieldLabel(field) {
+
+                const label = tenantForm.querySelector(
+                    `label[for="${field.id}"]`
+                );
+
+                return label
+                    ? label.innerText.replace("*", "").trim()
+                    : field.name;
+            }
+
+            // LOAD APPLICATION REVIEW
+            function loadApplicationReview() {
+
+                const reviewContainer = document.getElementById(
+                    "applicationReview"
+                );
+
+                if (!reviewContainer) return;
+
+                reviewContainer.innerHTML = "";
+
+                const sections = [
+                    { id: "company-info", title: "Company Information" },
+                    { id: "contact-info", title: "Contact Information" },
+                    { id: "address-info", title: "Address Information" },
+                    { id: "business-info", title: "Business Information" },
+                    { id: "settings-info", title: "Settings & Subscription" }
+                ];
+
+                sections.forEach(sectionData => {
+
+                    const pane = document.getElementById(sectionData.id);
+
+                    if (!pane) return;
+
+                    const section = document.createElement("div");
+                    section.className = "mb-4";
+
+                    const heading = document.createElement("h6");
+                    heading.className = "text-primary mb-3";
+                    heading.textContent = sectionData.title;
+
+                    section.appendChild(heading);
+
+                    const row = document.createElement("div");
+                    row.className = "row g-3";
+
+                    pane.querySelectorAll(
+                        "input, select, textarea"
+                    ).forEach(input => {
+
+                        if (["hidden", "button", "submit", "reset"].includes(input.type))
+                            return;
+
+                        if (input.type === "radio" && !input.checked)
+                            return;
+
+                        const label = pane.querySelector(
+                            `label[for="${input.id}"]`
+                        ) || input.closest(
+                            ".col-md-6, .col-md-12"
+                        )?.querySelector("label");
+
+                        if (!label) return;
+
+                        let value = "";
+
+                        if (input.type === "file") {
+
+                            value = input.files.length
+                                ? input.files[0].name
+                                : "Not selected";
+
+                        } else if (input.type === "checkbox") {
+
+                            value = input.checked ? "Yes" : "No";
+
+                        } else if (input.tagName === "SELECT") {
+
+                            value = input.selectedOptions[0]?.text ||
+                                "Not selected";
+
+                        } else {
+
+                            value = input.value || "Not provided";
+                        }
+
+                        const column = document.createElement("div");
+                        column.className = "col-md-6";
+
+                        const labelElement = document.createElement("small");
+                        labelElement.className = "text-muted d-block";
+                        labelElement.textContent = label.innerText.trim();
+
+                        const valueElement = document.createElement("strong");
+                        valueElement.className = "d-block mt-1";
+                        valueElement.textContent = value;
+
+                        column.append(labelElement, valueElement);
+
+                        row.appendChild(column);
+                    });
+
+                    section.appendChild(row);
+                    section.appendChild(document.createElement("hr"));
+
+                    reviewContainer.appendChild(section);
+                });
+            }
+
+            // REVIEW BUTTON
+            const reviewButton = document.querySelector(
+                '[data-bs-target="#reviewModal"]'
+            );
+
+            if (reviewButton) {
+
+                reviewButton.addEventListener("click", function() {
+                    loadApplicationReview();
+                });
+            }
+
+            // FINAL FORM SUBMIT VALIDATION
+            $(tenantForm).on("submit", function(e) {
+
+                // Allow actual submission after confirmation
+                if (allowSubmit) {
+                    return true;
+                }
+
+                e.preventDefault();
+
+                // Validate ALL fields, including hidden tabs
+                const isValid = $(tenantForm).valid();
+
+                if (!isValid) {
+
+                    console.log("Validation failed:", validator.errorList);
+
+                    showValidationErrors(validator.errorList);
+
+                    return false;
+                }
+
+                // All fields valid
+                loadApplicationReview();
+
+                confirmModal.show();
+
+                return false;
+            });
+
+            // CONFIRM & SUBMIT
+            if (confirmButton) {
+
+                confirmButton.addEventListener("click", function() {
+
+                    this.disabled = true;
+
+                    this.innerHTML =
+                        '<span class="spinner-border spinner-border-sm me-1"></span> Submitting...';
+
+                    allowSubmit = true;
+
+                    // Submit actual form
+                    tenantForm.requestSubmit();
+                });
+            }
+
+            // DATE FORMAT
+            function formatDate(date) {
+
+                const year = date.getFullYear();
+
+                const month = String(
+                    date.getMonth() + 1
+                ).padStart(2, "0");
+
+                const day = String(
+                    date.getDate()
+                ).padStart(2, "0");
+
+                return `${year}-${month}-${day}`;
+            }
+
+            // SUBSCRIPTION DATE CALCULATION
+            function calculateSubscriptionDates() {
+
+                const months = parseInt(planDropdown.value);
+
+                if (!months) {
+
+                    startDateInput.value = "";
+                    endDateInput.value = "";
+
+                    return;
+                }
+
+                const startDate = new Date();
+
+                startDate.setHours(0, 0, 0, 0);
+
+                const endDate = new Date(startDate);
+
+                endDate.setMonth(endDate.getMonth() + months);
+
+                endDate.setDate(endDate.getDate() - 1);
+
+                startDateInput.value = formatDate(startDate);
+
+                endDateInput.value = formatDate(endDate);
+            }
+
+            // DEFAULT SUBSCRIPTION PLAN
+            planDropdown.value = "12";
+
+            calculateSubscriptionDates();
+
+            planDropdown.addEventListener(
+                "change",
+                calculateSubscriptionDates
+            );
+
+        });
+    </script>
+}

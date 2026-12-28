@@ -1,13 +1,22 @@
-﻿using HRMS.Entities;
+﻿using HRMS.AI.Services;
+using HRMS.Entities;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 namespace HRMS.AI
 {
     public class TenantController : Controller
     {
-        [HttpGet]
-        public IActionResult Create()
+        private readonly HRMSApiService _apiService;
+        public TenantController(HRMSApiService apiService)
         {
+            _apiService = apiService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            await GetState();
             return View(new Tenant());
         }
 
@@ -39,6 +48,28 @@ namespace HRMS.AI
                 );
 
                 return View(model);
+            }
+        }
+
+        public async Task GetState()
+        {
+            var result = await _apiService.GetStatesAsync();
+
+            if (result != null && result.Data != null)
+            {
+                var json = JsonSerializer.Serialize(result.Data);
+
+                var states = JsonSerializer.Deserialize<List<State>>(json,
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
+
+                ViewBag.States = states ?? new List<State>();
+            }
+            else
+            {
+                ViewBag.States = new List<State>();
             }
         }
     }

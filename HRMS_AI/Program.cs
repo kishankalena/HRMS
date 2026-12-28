@@ -1,3 +1,4 @@
+using HRMS.AI.Services;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,13 @@ builder.Services.AddControllersWithViews();
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<HRMSApiService>();
+
+builder.Services.AddHttpClient("HRMSAPI", client =>
+{
+    client.BaseAddress = new Uri("https://localhost:7077/");
+    client.Timeout = TimeSpan.FromMinutes(2);
+});
 
 var app = builder.Build();
 

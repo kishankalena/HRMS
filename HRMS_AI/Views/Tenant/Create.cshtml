@@ -1,11 +1,19 @@
-﻿@model HRMS.Entities.Tenant
+﻿@using HRMS.Entities
+@model HRMS.Entities.Tenant
 @{
-  ViewData["Title"] = "Horizontal Form - Form Layouts";
-  ViewData["isNavbar"] = false;
-  ViewData["isMenu"] = false;
-  Layout = "../Layouts/_HorizontalLayout";
+    ViewData["Title"] = "Horizontal Form - Form Layouts";
+    ViewData["isNavbar"] = false;
+    ViewData["isMenu"] = false;
+    Layout = "../Layouts/_HorizontalLayout";
+    var states = ViewBag.States as List<State> ?? new List<State>();
+
+    var stateItems = states.Select(x => new SelectListItem
+    {
+        Value = x.id.ToString(),
+        Text = x.name
+    }).ToList();
 }
-@section VendorStyles{
+@section VendorStyles {
     <link rel="stylesheet" href="~/vendor/libs/flatpickr/flatpickr.dist.css" />
     <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css" />
 }
@@ -21,61 +29,61 @@
 }
 
 <style>
-   html,
-body {
-    height: 100%;
-    overflow: hidden !important;
-}
+    html,
+    body {
+        height: 100%;
+        overflow: hidden !important;
+    }
 
-.layout-wrapper,
-.layout-container,
-.layout-page,
-.content-wrapper {
-    height: 100%;
-    overflow: hidden !important;
-}
+    .layout-wrapper,
+    .layout-container,
+    .layout-page,
+    .content-wrapper {
+        height: 100%;
+        overflow: hidden !important;
+    }
 
-/* Increase card content height */
-.tenant-scroll-content {
-    height: calc(100vh - 130px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 25px !important;
-}
+    /* Increase card content height */
+    .tenant-scroll-content {
+        height: calc(100vh - 130px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 25px !important;
+    }
 
-/* Page title */
-.create-company-title {
-    font-size: 22px;
-    font-weight: 600;
-    margin-top: 5px;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #e5e5e5;
-}
+    /* Page title */
+    .create-company-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 5px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e5e5;
+    }
 
-/* Consistent tab height */
-.tab-pane.active.show {
-    display: flex;
-    flex-direction: column;
-    min-height: 480px;
-}
+    /* Consistent tab height */
+    .tab-pane.active.show {
+        display: flex;
+        flex-direction: column;
+        min-height: 480px;
+    }
 
-/* Navigation buttons */
-.tab-navigation {
-    display: flex;
-    align-items: center;
-    margin-top: auto;
-    padding-top: 30px;
-}
+    /* Navigation buttons */
+    .tab-navigation {
+        display: flex;
+        align-items: center;
+        margin-top: auto;
+        padding-top: 30px;
+    }
 
-.tab-navigation .btn {
-    min-width: 125px;
-    height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-    </style>
+        .tab-navigation .btn {
+            min-width: 125px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+</style>
 
 <div class="d-flex w-100 min-vh-100">
     <div class="p-4 w-100">
@@ -362,9 +370,14 @@ body {
                                                     <span class="input-group-text">
                                                         <i class="ti ti-map"></i>
                                                     </span>
-                                                    <input asp-for="State"
-                                                           class="form-control"
-                                                           placeholder="Enter state" />
+
+                                                    <select asp-for="State"
+                                                            asp-items="stateItems"
+                                                            class="form-select select2">
+
+                                                        <option value="">Select State</option>
+
+                                                    </select>
                                                 </div>
 
                                                 <span asp-validation-for="State" class="text-danger"></span>
@@ -573,7 +586,7 @@ body {
                                                     </select>
                                                 </div>
                                             </div>
-                                            </div>
+                                        </div>
                                         <div class="row g-4 mt-2">
 
                                             <div class="col-md-6">

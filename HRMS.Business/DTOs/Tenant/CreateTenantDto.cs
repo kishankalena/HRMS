@@ -1,4 +1,4 @@
-﻿namespace HRMS.Business.DTOs
+﻿namespace HRMS.Business.DTOs.Tenant
 {
     public class CreateTenantDto
     {

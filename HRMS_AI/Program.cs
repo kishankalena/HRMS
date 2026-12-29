@@ -1,4 +1,4 @@
-using HRMS.AI.Services;
+using HRMS.AI.Services.Comman;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +9,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<HRMSApiService>();
+builder.Services.AddScoped<TenantApiService>();
+
 
 builder.Services.AddHttpClient("HRMSAPI", client =>
 {
@@ -32,7 +34,7 @@ app.UseRouting();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Dashboard}/{action=Index}/{id?}");
 
 
 app.UseAuthorization();

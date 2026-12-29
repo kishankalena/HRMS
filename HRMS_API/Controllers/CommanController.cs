@@ -16,7 +16,8 @@ namespace HRMS.API.Controllers
             _commanService = commanService;
         }
 
-        [HttpPost]
+        [HttpGet]
+        [Route("State")]
         public async Task<IActionResult> State()
         {
             var result = await _commanService.GetState();
@@ -30,6 +31,25 @@ namespace HRMS.API.Controllers
             {
                 Status = (int)ReturnStatus.Failure,
                 Message = "Failed to retrieve states",
+                Data = null
+            });
+        }
+
+        [HttpGet]
+        [Route("City")]
+        public async Task<IActionResult> City(int StateId)
+        {
+            var result = await _commanService.GetCity(StateId);
+
+            return result != null ? Ok(new ReturnResponse
+            {
+                Status = (int)ReturnStatus.Success,
+                Message = "Cities retrieved successfully",
+                Data = result
+            }) : BadRequest(new ReturnResponse
+            {
+                Status = (int)ReturnStatus.Failure,
+                Message = "Failed to retrieve cities",
                 Data = null
             });
         }

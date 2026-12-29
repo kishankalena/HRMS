@@ -5,7 +5,7 @@ using HRMS.Data.StoredProcedures;
 using HRMS.Entities;
 using System.Data;
 
-namespace HRMS.Data.Repositories
+namespace HRMS.Data.Repositories.Repository
 {
     public class StateRepository : IStateRepository
     {

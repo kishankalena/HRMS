@@ -1,0 +1,119 @@
+﻿@{
+    Layout = "../Layouts/_HorizontalLayout";
+}
+@section VendorStyles {
+    <link rel="stylesheet" href="~/vendor/libs/datatables-bs5/datatables.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/vendor/libs/datatables-responsive-bs5/responsive.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/vendor/libs/datatables-buttons-bs5/buttons.bootstrap5.dist.css">
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css">
+    <link rel="stylesheet" href="~/vendor/libs/&#64;form-validation/form-validation.dist.css" />
+
+}
+
+@section VendorScripts {
+    <script src="~/vendor/libs/moment/moment.dist.js"></script>
+    <script src="~/vendor/libs/datatables-bs5/datatables-bootstrap5.dist.js"></script>
+    <script src="~/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/vendor/libs/&#64;form-validation/popular.dist.js"></script>
+    <script src="~/vendor/libs/&#64;form-validation/bootstrap5.dist.js"></script>
+    <script src="~/vendor/libs/&#64;form-validation/auto-focus.dist.js"></script>
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Tenant List</h5>
+
+        <a asp-controller="Tenant"
+           asp-action="Create"
+           class="btn btn-primary">
+            <i class="ti ti-plus me-1"></i> Add Tenant
+        </a>
+    </div>
+
+    <div class="card-datatable table-responsive">
+        <table id="tenantTable" class="table border-top">
+            <thead>
+                <tr>
+                    <th>Tenant Code</th>
+                    <th>Company Name</th>
+                    <th>Contact Person</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        $(function () {
+
+            console.log("Tenant DataTable script loaded");
+
+            var table = $('#tenantTable').DataTable({
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ordering: true,
+                orderMulti: false,
+
+                ajax: {
+                    url: '@Url.Action("GetTenantList", "Tenant")',
+                    type: 'POST',
+                    dataType: 'json',
+
+                    beforeSend: function () {
+                        console.log("Calling Tenant Controller...");
+                    },
+
+                    error: function (xhr, error, thrown) {
+                        console.error("AJAX Error:", xhr.status);
+                        console.error("Response:", xhr.responseText);
+                        console.error("Error:", thrown);
+                    }
+                },
+
+                columns: [
+                    { data: 'tenantCode', name: 'TenantCode' },
+                    { data: 'companyName', name: 'CompanyName' },
+                    { data: 'contactPerson', name: 'ContactPerson' },
+                    { data: 'email', name: 'Email' },
+                    { data: 'phoneNumber', name: 'PhoneNumber' },
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        render: function (data, type, row) {
+                            return `
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-icon"
+                                            type="button"
+                                            data-bs-toggle="dropdown">
+                                        <i class="ti ti-dots-vertical"></i>
+                                    </button>
+
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item"
+                                                   href="/Tenant/Edit/${row.tenantId}">
+                                            <i class="ti ti-edit me-2"></i>Edit
+                                        </a>
+
+                                        <a class="dropdown-item"
+                                                           href="/Tenant/Details/${row.tenantId}">
+                                            <i class="ti ti-eye me-2"></i>Details
+                                        </a>
+                                    </div>
+                                </div>`;
+                        }
+                    }
+                ],
+
+                order: [[1, 'asc']],
+                pageLength: 10,
+                lengthMenu: [10, 25, 50, 100]
+            });
+
+        });
+    </script>
+}

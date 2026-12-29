@@ -1,6 +1,6 @@
 ﻿using HRMS.Data.Connection;
-using HRMS.Data.Repositories;
 using HRMS.Data.Repositories.Interfaces;
+using HRMS.Data.Repositories.Repository;
 using HRMS.Data.UnitOfWork;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +16,7 @@ namespace HRMS.Data
             services.AddScoped<IUnitOfWork, UnitOfWork.UnitOfWork>();
             services.AddScoped<ITenantRepository, TenantRepository>();
             services.AddScoped<IStateRepository, StateRepository>();
+            services.AddScoped<ICityRepository, CityRepository>();
             return services;
         }
     }

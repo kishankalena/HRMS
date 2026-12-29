@@ -9,5 +9,7 @@ namespace HRMS.Business.Interfaces
     public interface ICommanService
     {
         Task<IEnumerable<State>> GetState();
+
+        Task<IEnumerable<City>> GetCity(int StateId);
     }
 }

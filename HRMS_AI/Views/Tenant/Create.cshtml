@@ -1,7 +1,6 @@
 ﻿@using HRMS.Entities
 @model HRMS.Entities.Tenant
 @{
-    ViewData["Title"] = "Horizontal Form - Form Layouts";
     ViewData["isNavbar"] = false;
     ViewData["isMenu"] = false;
     Layout = "../Layouts/_HorizontalLayout";
@@ -72,17 +71,9 @@
     .tab-navigation {
         display: flex;
         align-items: center;
-        margin-top: auto;
+        justify-content: end;
         padding-top: 30px;
     }
-
-        .tab-navigation .btn {
-            min-width: 125px;
-            height: 40px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
 </style>
 
 <div class="d-flex w-100 min-vh-100">
@@ -270,7 +261,6 @@
                                                            class="form-control"
                                                            placeholder="Enter phone number" />
                                                 </div>
-
                                                 <span asp-validation-for="PhoneNumber" class="text-danger"></span>
                                             </div>
 
@@ -360,49 +350,23 @@
                                             </div>
 
                                             
-                                            <div class="col-md-6">
-                                                <label asp-for="State" class="form-label">
-                                                    State
-                                                    <span class="text-danger">*</span>
-                                                </label>
+                                            <div class="col-md-6 mb-6">
 
-                                                <div class="input-group input-group-merge">
-                                                    <span class="input-group-text">
-                                                        <i class="ti ti-map"></i>
-                                                    </span>
-
-                                                    <select asp-for="State"
-                                                            asp-items="stateItems"
-                                                            class="form-select select2">
-
-                                                        <option value="">Select State</option>
-
-                                                    </select>
-                                                </div>
+                                                <label asp-for="State" class="form-label">State <span class="text-danger">*</span></label>
+                                                <select asp-for="State" class="select2 form-select form-select-lg" asp-items="stateItems" data-allow-clear="false">
+                                                    <option value="">Select State</option>
+                                                </select>
 
                                                 <span asp-validation-for="State" class="text-danger"></span>
                                             </div>
 
-                                            <div class="col-md-6">
-                                                <label asp-for="City" class="form-label">
-                                                    City
-                                                    <span class="text-danger">*</span>
-                                                </label>
-
-                                                <div class="input-group input-group-merge">
-                                                    <span class="input-group-text">
-                                                        <i class="ti ti-building-community"></i>
-                                                    </span>
-                                                    <input asp-for="City"
-                                                           class="form-control"
-                                                           placeholder="Enter city" />
-                                                </div>
-
+                                            <div class="col-md-6 mb-6">
+                                                <label asp-for="City" class="form-label">City <span class="text-danger">*</span></label>
+                                                <select asp-for="City" class="select2 form-select form-select-lg" data-allow-clear="false">
+                                                    <option value="">Select City</option>
+                                                </select>
                                                 <span asp-validation-for="City" class="text-danger"></span>
                                             </div>
-
-
-
                                             <div class="col-md-6">
                                                 <label asp-for="Pincode" class="form-label">
                                                     Pincode
@@ -427,14 +391,14 @@
 
                                             <button type="button"
                                                     class="btn btn-label-secondary prev-tab"
-                                                    data-prev="#company-info">
+                                                    data-prev="#contact-info">
                                                 <i class="ti ti-arrow-left me-1"></i>
                                                 Previous
                                             </button>
 
                                             <button type="button"
                                                     class="btn btn-primary next-tab"
-                                                    data-next="#address-info">
+                                                    data-next="#business-info">
                                                 Next
                                                 <i class="ti ti-arrow-right ms-1"></i>
                                             </button>
@@ -500,14 +464,14 @@
 
                                             <button type="button"
                                                     class="btn btn-label-secondary prev-tab"
-                                                    data-prev="#company-info">
+                                                    data-prev="#address-info">
                                                 <i class="ti ti-arrow-left me-1"></i>
                                                 Previous
                                             </button>
 
                                             <button type="button"
                                                     class="btn btn-primary next-tab"
-                                                    data-next="#address-info">
+                                                    data-next="#settings-info">
                                                 Next
                                                 <i class="ti ti-arrow-right ms-1"></i>
                                             </button>
@@ -1201,6 +1165,42 @@
                 "change",
                 calculateSubscriptionDates
             );
+
+        });
+
+        
+        $('#State').on('change', function() {
+            var stateId = $(this).val();
+            var cityDropdown = $('#City');
+            cityDropdown.empty();
+            cityDropdown.append('<option value="">Select City</option>');
+            if (stateId) {
+
+                $.ajax({
+                    url: '@Url.Action("GetCities", "Tenant")',
+                    type: 'GET',
+                    data: { stateId: stateId },
+
+                    success: function(response) {
+
+                        $.each(response, function(index, city) {
+                            debugger;
+                            cityDropdown.append(
+                                $('<option></option>')
+                                    .val(city.id)
+                                    .text(city.cityName)
+                            );
+
+                        });
+
+                        cityDropdown.trigger('change.select2');
+                    },
+
+                    error: function() {
+                        alert('Unable to load cities.');
+                    }
+                });
+            }
 
         });
     </script>

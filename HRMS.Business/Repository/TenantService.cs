@@ -1,4 +1,5 @@
-﻿using HRMS.Business.DTOs;
+﻿using HRMS.Business.DTOs.Datatable;
+using HRMS.Business.DTOs.Tenant;
 using HRMS.Business.Interfaces;
 using HRMS.Data.Repositories.Interfaces;
 using HRMS.Entities;
@@ -43,6 +44,11 @@ namespace HRMS.Business.Repository
             };
 
             return await _tenantRepository.InsertAsync(tenant);
+        }
+
+        public async Task<List<TenantListDto>> GetTenantList(DataTableRequest request)
+        {
+            return await _tenantRepository.GetTenantListAsync(request);
         }
     }
 }
